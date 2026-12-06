@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -238,17 +239,12 @@ export default function Home() {
           : "#222222"
       );
 
-      setSelectedColor(
-        DEFAULT_ACCENT
-      );
+      setSelectedColor(DEFAULT_ACCENT);
 
       return;
     }
 
-    localStorage.setItem(
-      "accent",
-      color
-    );
+    localStorage.setItem("accent", color);
 
     document.documentElement.style.setProperty(
       "--accent",
@@ -276,7 +272,7 @@ export default function Home() {
           </a>
 
           <a href="/proof-of-work">
-            proof of work
+            gtm & teardowns
           </a>
 
           <a href="#contact">
@@ -296,9 +292,7 @@ export default function Home() {
               )
             }
             aria-label="Pick your color"
-            aria-expanded={
-              colorPickerOpen
-            }
+            aria-expanded={colorPickerOpen}
           >
             <span>
               pick your color
@@ -308,8 +302,7 @@ export default function Home() {
               className="current-color"
               style={{
                 background:
-                  selectedColor ===
-                  DEFAULT_ACCENT
+                  selectedColor === DEFAULT_ACCENT
                     ? "var(--accent)"
                     : selectedColor,
               }}
@@ -322,42 +315,34 @@ export default function Home() {
               <button
                 type="button"
                 className={`color-swatch default-swatch ${
-                  selectedColor ===
-                  DEFAULT_ACCENT
+                  selectedColor === DEFAULT_ACCENT
                     ? "selected"
                     : ""
                 }`}
                 onClick={() =>
-                  handleColorChange(
-                    DEFAULT_ACCENT
-                  )
+                  handleColorChange(DEFAULT_ACCENT)
                 }
                 aria-label="Default accent"
               />
 
-              {accentColors.map(
-                (color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    className={`color-swatch ${
-                      selectedColor === color
-                        ? "selected"
-                        : ""
-                    }`}
-                    style={{
-                      backgroundColor:
-                        color,
-                    }}
-                    onClick={() =>
-                      handleColorChange(
-                        color
-                      )
-                    }
-                    aria-label={`Choose ${color} accent`}
-                  />
-                )
-              )}
+              {accentColors.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  className={`color-swatch ${
+                    selectedColor === color
+                      ? "selected"
+                      : ""
+                  }`}
+                  style={{
+                    backgroundColor: color,
+                  }}
+                  onClick={() =>
+                    handleColorChange(color)
+                  }
+                  aria-label={`Choose ${color} accent`}
+                />
+              ))}
 
             </div>
           )}
@@ -437,49 +422,37 @@ export default function Home() {
         <div className="intro">
 
           <p>
-            I like figuring things out, pulling
-            apart interesting problems and seeing
-            what I can build from them. That’s taken
-            me through data, AI, machine learning,
-            product and GTM sometimes because I had
-            a specific problem I wanted to solve and
-            sometimes simply because I was curious
-            about how something worked.
+            I like figuring out how products
+            grow, studying positioning and user
+            journeys and building practical GTM
+            ideas from scratch. That's taken me
+            through growth strategy, product
+            teardowns and data, sometimes to solve
+            a real user problem and sometimes
+            simply because I was curious about how
+            a product wins users.
           </p>
 
           <p>
-            I’ve worked on{" "}
+            Lately, I've focused on GTM research,
+            positioning and product teardowns for
+            early-stage AI startups. I've also
+            worked as a Data Analyst Intern at
+            Kovaion and independently built{" "}
             <a
               href="/projects"
               className="fun-link"
             >
               projects
             </a>{" "}
-            ranging from credit-risk prediction
-            and sales analytics to a movie
-            recommendation system. I’ve also
-            explored GTM research and product
-            problems through hands-on{" "}
-            <a
-              href="/proof-of-work"
-              className="fun-link"
-            >
-              proof of work
-            </a>{" "}
-            and you can find more about my{" "}
-            <a
-              href="/experience"
-              className="fun-link"
-            >
-              experience
-            </a>{" "}
-            as a Data Analyst Intern at Kovaion.
+            in sales analytics, credit-risk
+            prediction and recommendation systems.
           </p>
 
           <p>
-            Basically, it’s a collection of things
-            I’ve been curious enough to actually
-            work on.
+            Basically, it's a collection of
+            growth and product problems I've been
+            curious enough to actually work on.
           </p>
 
         </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -18,12 +19,45 @@ const proofOfWork = [
     ],
     projectLink:
       "https://gtm-research-portfolio.lovable.app/",
-    linkLabel:
-      "view research",
+    linkLabel: "view research",
   },
 
   {
     number: "02",
+    title: "Sim AI Use-Case Playbook",
+    description:
+      "A product positioning and user-journey study focused on helping visitors discover Sim AI workflows by team function, backed by an interactive hub mockup and a working campaign analytics demo.",
+    tags: [
+      "Product Positioning",
+      "User Journey",
+      "GTM Strategy",
+      "Workflow Demo",
+      "Sim AI",
+    ],
+    projectLink:
+      "https://app.notion.com/p/Sim-Use-Case-Discovery-Playbook-3f84978640568024b70cdfa759939754",
+    linkLabel: "view playbook",
+  },
+
+  {
+    number: "03",
+    title: "Karta AI Outbound GTM Research",
+    description:
+      "An outbound GTM playbook built for Karta AI mapping 10 Indian lending accounts, verified CX decision-makers, live customer complaint signals and tailored first-touch outreach emails.",
+    tags: [
+      "Outbound GTM",
+      "Account Research",
+      "Buying Signals",
+      "Cold Email",
+      "Karta AI",
+    ],
+    projectLink:
+      "https://app.notion.com/p/Karta-AI-Target-accounts-4244978640568097ae88cc8291f5ac8b",
+    linkLabel: "view research",
+  },
+
+  {
+    number: "04",
     title: "SuperKalam Product Teardown",
     description:
       "A hands-on product teardown of SuperKalam focused on identifying product friction and opportunities across content discovery, article management, onboarding, feature positioning, learning navigation and account deletion. The analysis proposes practical product improvements and ways to measure whether those changes improve the user experience.",
@@ -36,8 +70,7 @@ const proofOfWork = [
     ],
     projectLink:
       "https://drive.google.com/file/d/1jd6l0ltkA0t8TpGktS9KqUaZ_-66hL34/view?usp=sharing",
-    linkLabel:
-      "view teardown",
+    linkLabel: "view teardown",
   },
 ];
 
@@ -132,13 +165,9 @@ export default function ProofOfWorkPage() {
   const [openProof, setOpenProof] =
     useState<number | null>(null);
 
-  const toggleProof = (
-    index: number
-  ) => {
+  const toggleProof = (index: number) => {
     setOpenProof(
-      openProof === index
-        ? null
-        : index
+      openProof === index ? null : index
     );
   };
 
@@ -166,17 +195,17 @@ export default function ProofOfWorkPage() {
         <div className="proof-title-wrap">
 
           <span className="hand-note">
-            things I&apos;ve actually worked through
+            things I've actually worked through
           </span>
 
           <h1>
-            proof of work
+            gtm &amp; teardowns
           </h1>
 
         </div>
 
         <p className="proof-intro">
-          A few things I&apos;ve researched
+          A few things I've researched
           tested and worked through beyond
           traditional projects.
         </p>
@@ -185,98 +214,85 @@ export default function ProofOfWorkPage() {
 
       <section className="proof-list">
 
-        {proofOfWork.map(
-          (item, index) => {
+        {proofOfWork.map((item, index) => {
 
-            const isOpen =
-              openProof === index;
+          const isOpen = openProof === index;
 
-            return (
-              <article
-                key={item.title}
-                className={`proof-item ${
+          return (
+            <article
+              key={item.title}
+              className={`proof-item ${
+                isOpen ? "proof-open" : ""
+              }`}
+            >
+
+              <button
+                type="button"
+                className="proof-row"
+                onClick={() => toggleProof(index)}
+                aria-expanded={isOpen}
+              >
+
+                <span className="proof-number">
+                  {item.number}
+                </span>
+
+                <span className="proof-name">
+                  {item.title}
+                </span>
+
+                <span className="proof-action">
+                  {isOpen ? "−" : "+"}
+                </span>
+
+              </button>
+
+              <div
+                className={`proof-details ${
                   isOpen
-                    ? "proof-open"
+                    ? "proof-details-visible"
                     : ""
                 }`}
               >
 
-                <button
-                  type="button"
-                  className="proof-row"
-                  onClick={() =>
-                    toggleProof(index)
-                  }
-                  aria-expanded={isOpen}
-                >
+                <div className="proof-details-inner">
 
-                  <span className="proof-number">
-                    {item.number}
-                  </span>
+                  <div className="proof-description">
 
-                  <span className="proof-name">
-                    {item.title}
-                  </span>
+                    <p>
+                      {item.description}
+                    </p>
 
-                  <span className="proof-action">
-                    {isOpen
-                      ? "−"
-                      : "+"}
-                  </span>
+                  </div>
 
-                </button>
+                  <div className="proof-meta">
 
-                <div
-                  className={`proof-details ${
-                    isOpen
-                      ? "proof-details-visible"
-                      : ""
-                  }`}
-                >
+                    <div className="proof-tags">
 
-                  <div className="proof-details-inner">
-
-                    <div className="proof-description">
-
-                      <p>
-                        {item.description}
-                      </p>
+                      {item.tags.map((tag) => (
+                        <span key={tag}>
+                          {tag}
+                        </span>
+                      ))}
 
                     </div>
 
-                    <div className="proof-meta">
+                    <div className="proof-links">
 
-                      <div className="proof-tags">
+                      <a
+                        href={item.projectLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(event) =>
+                          event.stopPropagation()
+                        }
+                      >
+                        <span>
+                          {item.linkLabel}
+                        </span>
 
-                        {item.tags.map(
-                          (tag) => (
-                            <span key={tag}>
-                              {tag}
-                            </span>
-                          )
-                        )}
-
-                      </div>
-
-                      <div className="proof-links">
-
-                        <a
-                          href={
-                            item.projectLink
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(event) =>
-                            event.stopPropagation()
-                          }
-                        >
-                          <span>
-                            {item.linkLabel}
-                          </span>
-                          <ArrowUpRight />
-                        </a>
-
-                      </div>
+                        <ArrowUpRight />
+                      </a>
 
                     </div>
 
@@ -284,10 +300,11 @@ export default function ProofOfWorkPage() {
 
                 </div>
 
-              </article>
-            );
-          }
-        )}
+              </div>
+
+            </article>
+          );
+        })}
 
       </section>
 
@@ -297,6 +314,7 @@ export default function ProofOfWorkPage() {
           <span>
             home
           </span>
+
           <ArrowUp />
         </a>
 
